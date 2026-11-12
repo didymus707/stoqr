@@ -17,6 +17,49 @@ StoQr fixes that.
 - **Price comparison** — see which local store has the cheapest prices, powered by community data
 - **Receipt-aware** — manual items on your shopping list can be converted to inventory in one tap
 
+## PayPal AI Hackathon: Split the shop
+
+**One person pays at the till, then spends a week chasing housemates for their share. stoQr does the chasing.**
+
+The agent proposes, you approve. stoQr never moves money without your tap, and housemates don't need the app: they get a normal PayPal invoice by email.
+
+### How it works
+
+1. **Scan the receipt.** Claude reads the photo, lists items, packs and prices, and matches them to your cupboard. The photo is never stored.
+2. **AI guesses whose items are whose.** It learns from your past splits ("Sam always buys the oat milk"). Tap any item to change who it's for.
+3. **Request with PayPal.** One tap sends each housemate a PayPal invoice for their share (shared items split evenly, plus their own items).
+4. **Auto-chase.** Every day stoQr checks PayPal, reminds anyone who hasn't paid after 3 days, and sends you a push notification when someone pays you back.
+
+### Built during the hackathon (8 to 12 Nov 2026)
+
+stoQr (cupboard tracking, low stock alerts, shopping list) existed before. Everything below is new:
+
+- Housemates, receipt scanning, split, requests sent and split history screens (`app/housemates.tsx`, `app/scan-receipt.tsx`, `app/split.tsx`, `app/split-sent.tsx`, `app/splits.tsx`)
+- `supabase/functions/read-receipt`: Claude vision reads the receipt and matches items to the cupboard
+- `supabase/functions/split`: Claude suggests owners; PayPal Invoicing v2 creates, sends, reminds and marks as paid; a daily cron chase with Expo push notifications
+- Database tables for housemates, splits, split lines, requests and push tokens (`supabase/migrations/20261108120000_split_the_shop.sql`)
+- Confirm restock now hands off to the split; the shopping list has a "Scan a receipt" button
+
+### Try it
+
+- **Android APK:** APK_LINK
+- **stoQr test login:** `JUDGE_EMAIL` / password in the Devpost testing instructions. This account already has housemates set up with PayPal sandbox emails.
+- **Pay as a housemate:** open the invoice email link and sign in with the PayPal sandbox buyer account in the Devpost testing instructions. Then reopen the split in stoQr: it shows Paid.
+
+Everything uses the **PayPal sandbox**, so no real money moves.
+
+### Run it yourself
+
+1. Follow Getting Started below.
+2. Run the migrations, then deploy the `split` and `read-receipt` edge functions.
+3. Add the function secrets: `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_API_BASE` (`https://api-m.sandbox.paypal.com`), `ANTHROPIC_API_KEY`, `CRON_SECRET`.
+4. Turn on `pg_cron` and `pg_net`, then schedule a daily POST to the `split` function with body `{"action":"chase"}` and header `x-cron-secret`.
+5. Build a development client (`eas build --profile development`). Receipt scanning and push notifications don't run in Expo Go.
+
+### In production
+
+Each user would connect their own PayPal account (PayPal Commerce Platform / Log in with PayPal) so invoices come from them. For the hackathon, invoices come from one sandbox business account.
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -93,7 +136,7 @@ stoqr/
 
 ## Roadmap
 
-- [ ] Receipt scanning (OCR)
+- [x] Receipt scanning (AI)
 - [ ] Consumption rate prediction
 - [ ] Multiple inventories per user
 - [ ] Business tier (multi-location, team roles)
