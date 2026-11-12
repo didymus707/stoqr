@@ -202,6 +202,14 @@ export default function ShoppingListScreen() {
           />
         )}
 
+        <Button
+          label="Scan a receipt"
+          size="sm"
+          variant="secondary"
+          onPress={() => router.push("/scan-receipt")}
+          style={{ alignSelf: "flex-start" }}
+        />
+
         {showCustomStore ? (
           <View style={styles.inlineRow}>
             <TextField

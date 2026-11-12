@@ -27,6 +27,13 @@
     "plugins": [
       "expo-router",
       [
+        "expo-image-picker",
+        {
+          "cameraPermission": "stoQr uses your camera to read your receipts.",
+          "photosPermission": "stoQr reads receipt photos you choose."
+        }
+      ],
+      [
         "expo-notifications",
         {
           "icon": "./assets/stoqr-brand/notification-icon.png",
