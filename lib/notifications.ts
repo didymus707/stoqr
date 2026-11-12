@@ -1,6 +1,8 @@
 import * as Notifications from "expo-notifications";
 import * as Device from "expo-device";
 import { Linking, Platform } from "react-native";
+import Constants from "expo-constants";
+import { supabase } from "./supabase";
 import { unitLabel } from "./unit";
 
 Notifications.setNotificationHandler({
@@ -71,4 +73,17 @@ export const turnOnAlerts = async () => {
     return false;
   }
   return (await requestNotificationPermissions()) === true;
+};
+
+// Saves this phone's Expo push token, so the daily payment check can tell you
+// when a housemate pays. Does nothing if notifications are off.
+export const registerPushToken = async (userId: string) => {
+  if (!Device.isDevice) return;
+  const { granted } = await Notifications.getPermissionsAsync();
+  if (!granted) return;
+  const projectId = Constants.expoConfig?.extra?.eas?.projectId;
+  const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
+  await supabase
+    .from("push_tokens")
+    .upsert({ token, user_id: userId, updated_at: new Date().toISOString() });
 };

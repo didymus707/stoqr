@@ -13,6 +13,7 @@ import { Screen } from "@/components/ui/Screen";
 import { Field } from "@/components/ui/Field";
 import { unitLabel } from "@/lib/unit";
 import { Stepper } from "@/components/ui/Stepper";
+import { peekPendingReceipt, setPendingReceipt, setPendingSplit, toPence, toPounds } from "@/lib/split";
 
 const c = Colors.light;
 
@@ -49,7 +50,9 @@ const lastPackPrice = (item: RestockItem) => {
 
 const ConfirmRestock = () => {
   const router = useRouter();
-  const params = useLocalSearchParams<{ ids?: string }>();
+  const params = useLocalSearchParams<{ ids?: string; from?: string }>();
+  // Set when you arrive from Scan a receipt: packs and prices come from the receipt.
+  const [receipt] = useState(() => (params.from === "receipt" ? peekPendingReceipt() : null));
   const { activeStore, setActiveStore, setCheckedLowStock } =
     useShoppingSession();
 
@@ -62,7 +65,7 @@ const ConfirmRestock = () => {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [items, setItems] = useState<RestockItem[]>([]);
   const [rows, setRows] = useState<Record<string, RowState>>({});
-  const [store, setStore] = useState(activeStore ?? "");
+  const [store, setStore] = useState(receipt?.store ?? activeStore ?? "");
   const [removed, setRemoved] = useState<{
     item: RestockItem;
     row: RowState;
@@ -89,10 +92,17 @@ const ConfirmRestock = () => {
           setItems(data);
           const initial: Record<string, RowState> = {};
           data.forEach((item) => {
-            initial[item.id] = {
-              packs: suggestedPacks(item),
-              packPrice: lastPackPrice(item),
-            };
+            const lines = receipt?.items.filter((it) => it.cupboard_id === item.id) ?? [];
+            const fromReceipt = lines.find((it) => it.price_each !== null);
+            initial[item.id] = lines.length
+              ? {
+                  packs: lines.reduce((t, it) => t + it.quantity, 0),
+                  packPrice: fromReceipt ? String(fromReceipt.price_each) : "",
+                }
+              : {
+                  packs: suggestedPacks(item),
+                  packPrice: lastPackPrice(item),
+                };
           });
           setRows(initial);
         }
@@ -176,8 +186,33 @@ const ConfirmRestock = () => {
 
       // update activeStore constext if it changed durning restock
       if (store.trim() !== activeStore) setActiveStore(store.trim());
-      // return to shopping list
       setCheckedLowStock(new Set());
+
+      // Offer to split the shop when there are housemates to split with.
+      const { count } = await supabase
+        .from("housemates")
+        .select("id", { count: "exact", head: true });
+      if (receipt || (count ?? 0) > 0) {
+        const restocked = payload
+          .filter((p) => p.pack_price !== null)
+          .map((p) => ({
+            name: p.packs > 1 ? `${p.item_name} ×${p.packs}` : p.item_name,
+            amount: toPounds(toPence(p.pack_price!) * p.packs),
+            owner: "shared",
+          }));
+        // Receipt lines that aren't in the cupboard still get split.
+        const extras = (receipt?.items ?? [])
+          .filter((it) => !it.cupboard_id && it.price_each !== null)
+          .map((it) => ({
+            name: it.quantity > 1 ? `${it.name} ×${it.quantity}` : it.name,
+            amount: toPounds(toPence(it.price_each!) * it.quantity),
+            owner: "shared",
+          }));
+        setPendingReceipt(null);
+        setPendingSplit({ store: store.trim(), lines: [...restocked, ...extras] });
+        router.replace("/split");
+        return;
+      }
       router.back(); // shopping list refetches on focus
     } catch (e) {
       console.warn(e);

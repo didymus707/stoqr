@@ -282,6 +282,26 @@ export default function ProfileScreen() {
           </View>
         </Section>
 
+        <Section title="Household">
+          <View style={styles.listCard}>
+            <Row
+              icon="user"
+              title="Housemates"
+              detail="Split shops and collect with PayPal"
+              first
+              onPress={() => router.push("/housemates")}
+              chevron
+            />
+            <Row
+              icon="list"
+              title="Split shops"
+              detail="Who's paid you back"
+              onPress={() => router.push("/splits")}
+              chevron
+            />
+          </View>
+        </Section>
+
         <Section title="Account">
           <View style={styles.listCard}>
             {PRIVACY_POLICY_URL ? (
@@ -301,6 +321,7 @@ export default function ProfileScreen() {
             />
           </View>
         </Section>
+
 
         <View style={styles.dangerZone}>
           <Button
