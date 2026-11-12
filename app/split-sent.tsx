@@ -29,6 +29,7 @@ export default function SplitSentScreen() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   // Asks PayPal for the latest status every time you open this screen.
   useFocusEffect(
@@ -56,9 +57,11 @@ export default function SplitSentScreen() {
   const remind = async (r: SplitRequest) => {
     setBusy(r.id);
     setError(null);
+    setNotice(null);
     try {
       const { reminded_at } = await remindRequest(r.id);
       patch(r.id, { reminded_at });
+      setNotice(`Reminder sent. PayPal has emailed ${r.name} again.`);
     } catch (e) {
       console.warn(e);
       setError(`Couldn't remind ${r.name}. Try again.`);
@@ -70,6 +73,7 @@ export default function SplitSentScreen() {
   const markPaid = async (r: SplitRequest) => {
     setBusy(r.id);
     setError(null);
+    setNotice(null);
     try {
       const { paid_at } = await markRequestPaid(r.id);
       patch(r.id, { status: "paid", paid_how: "other", paid_at });
@@ -187,6 +191,10 @@ export default function SplitSentScreen() {
           {error ? (
             <Text variant="label" color={c.accentText}>
               {error}
+            </Text>
+          ) : notice ? (
+            <Text variant="label" color={c.ok} accessibilityLiveRegion="polite">
+              {notice}
             </Text>
           ) : null}
           <Text variant="bodySm" color={c.inkMuted}>

@@ -83,6 +83,9 @@ async function notify(admin: SupabaseClient, userId: string, title: string, body
   }).catch((e) => console.error("push failed", e));
 }
 
+const notifyPaid = (admin: SupabaseClient, r: any) =>
+  notify(admin, r.user_id, `${r.name} paid you back`, `£${Number(r.amount).toFixed(2)} with PayPal.`);
+
 // ---------- suggest ----------
 
 const anthropic = new Anthropic({ apiKey: Deno.env.get("ANTHROPIC_API_KEY") });
@@ -327,7 +330,8 @@ async function refreshSplit(admin: SupabaseClient, userId: string, splitId?: str
   if (error) throw error;
 
   if ((requests ?? []).some((r) => r.status === "sent")) {
-    await checkPayments(admin, await getPayPalToken(), requests ?? []);
+    const paid = await checkPayments(admin, await getPayPalToken(), requests ?? []);
+    for (const r of paid) await notifyPaid(admin, r);
   }
   return { requests };
 }
@@ -394,9 +398,7 @@ async function chase(admin: SupabaseClient) {
 
   const token = await getPayPalToken();
   const paid = await checkPayments(admin, token, waiting);
-  for (const r of paid) {
-    await notify(admin, r.user_id, `${r.name} paid you back`, `£${r.amount} with PayPal.`);
-  }
+  for (const r of paid) await notifyPaid(admin, r);
 
   const cutoff = Date.now() - REMIND_AFTER_DAYS * 24 * 60 * 60 * 1000;
   let reminded = 0;
