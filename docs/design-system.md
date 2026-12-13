@@ -1,4 +1,4 @@
-# stoQr design system: decisions for building in React Native
+# Cupboard Robin design system: decisions for building in React Native
 
 Design reference: https://claude.ai/artifact/HvdFDKY7NE2bbjNWvhXvmu
 Screens: https://claude.ai/artifact/DyBoBdMDBs9oZXYJYiBWoA

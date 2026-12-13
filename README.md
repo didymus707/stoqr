@@ -1,4 +1,4 @@
-# StoQr 📦
+# Cupboard Robin
 
 > Your intelligent inventory assistant — track what you have, get alerted when you're running low, and find the best prices near you.
 
@@ -6,7 +6,7 @@
 
 Most people manage their home inventory with paper lists, mental notes, or not at all. They run out of milk mid-week, forget to buy washing powder, or overspend because they don't know which store is cheapest.
 
-StoQr fixes that.
+Cupboard Robin fixes that.
 
 ## Features
 
@@ -46,7 +46,7 @@ StoQr fixes that.
 
 ```bash
 git clone https://github.com/didymus707/stoqr.git
-cd stoqr
+cd Cupboard Robin
 npm install
 ```
 

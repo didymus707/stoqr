@@ -3,19 +3,19 @@ title: Privacy policy
 permalink: /privacy/
 ---
 
-# stoQr Privacy Policy
+# Cupboard Robin Privacy Policy
 
-**Last updated:** 01 November 2026 · **Version:** 2026-11-01
+**Last updated:** 13 December 2026 · **Version:** 2026-11-01
 
 ## Who we are
 
-stoQr is run by Adewale Orotayo ("we", "us"), a sole trader based in the United Kingdom. We're responsible for your personal data under UK data protection law.
+Cupboard Robin is run by Adewale Orotayo ("we", "us"), a sole trader based in the United Kingdom. We're responsible for your personal data under UK data protection law.
 
-**Contact:** stoqr.app.team@gmail.com
+**Contact:** Cupboard Robin.app.team@gmail.com
 
-## What stoQr is for
+## What Cupboard Robin is for
 
-stoQr helps you keep track of what's in your cupboards, reminds you before you run out, and, if you choose, shows average prices that other stoQr shoppers have shared.
+Cupboard Robin helps you keep track of what's in your cupboards, reminds you before you run out, and, if you choose, shows average prices that other Cupboard Robin shoppers have shared.
 
 ## What we collect
 
@@ -40,7 +40,7 @@ stoQr helps you keep track of what's in your cupboards, reminds you before you r
 
 **What we don't collect**
 
-We don't collect your precise location, contacts, photos, advertising identifiers, or information about how you use the app. stoQr contains no analytics, advertising or tracking tools.
+We don't collect your precise location, contacts, photos, advertising identifiers, or information about how you use the app. Cupboard Robin contains no analytics, advertising or tracking tools.
 
 ## Why we use it, and our legal basis
 
@@ -55,19 +55,19 @@ We don't collect your precise location, contacts, photos, advertising identifier
 
 If you turn on **Share my prices** (during setup or in Profile):
 
-- the prices you've paid in the last **90 days** are included in **average prices** other stoQr shoppers see;
+- the prices you've paid in the last **90 days** are included in **average prices** other Cupboard Robin shoppers see;
 - an average for an item at a shop is only shown once **at least 5 different shoppers** have shared a price for it;
 - we only show averages: never individual prices, your name, your postcode or anything that identifies you;
 - prices are compared per single item (per roll, per bottle) and are currently averaged across the UK.
 
-You can turn sharing off at any time in **Profile**. From that moment your prices are no longer included in any average. Averages that other people saw before you turned it off can't be taken back from them. With sharing off, you can still use every other part of stoQr.
+You can turn sharing off at any time in **Profile**. From that moment your prices are no longer included in any average. Averages that other people saw before you turned it off can't be taken back from them. With sharing off, you can still use every other part of Cupboard Robin.
 
 ## Who we share data with
 
 We don’t sell your data and don’t share it for advertising. If we ever want to use shared prices in reports for other businesses, we’ll ask you first, separately from price sharing, and it will be off unless you turn it on. We use these service providers, who process data only on our instructions:
 
 - **Supabase** (database, sign-in and hosting). Your data is stored in **London, UK** (Amazon Web Services, eu-west-2).
-- **stoqr.app.team@gmail.com** (sending account emails such as password resets)
+- **Cupboard Robin.app.team@gmail.com** (sending account emails such as password resets)
 
 Supabase is a US company. Where any of your data may be accessed from outside the UK, for example by their support staff, this is covered by safeguards approved under UK law. [Confirm with your reviewer that Supabase's data processing agreement covers UK transfers, and name the safeguard.]
 
@@ -88,13 +88,13 @@ You have the right to:
 - **get a copy** to take elsewhere (data portability);
 - **withdraw consent** to price sharing at any time.
 
-To use any of these rights, email stoqr.app.team@gmail.com. We'll reply within one month.
+To use any of these rights, email Cupboard Robin.app.team@gmail.com. We'll reply within one month.
 
 If you're unhappy with how we've handled your data, please tell us first. You can also complain to the **Information Commissioner's Office**: ico.org.uk, 0303 123 1113.
 
 ## Age
 
-stoQr is for people aged **18 and over**. If we learn that someone under 18 has an account, we'll delete it.
+Cupboard Robin is for people aged **18 and over**. If we learn that someone under 18 has an account, we'll delete it.
 
 ## Security
 

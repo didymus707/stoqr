@@ -101,7 +101,7 @@ function ExampleAlert({
       <Logo size={40} variant="mark" />
       <View style={styles.alertText}>
         <View style={styles.alertTop}>
-          <Text variant="label">stoQr</Text>
+          <Text variant="label">Robin</Text>
           <Text variant="caption" color={c.inkMuted}>
             {time}
           </Text>
