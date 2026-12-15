@@ -311,7 +311,7 @@ export default function ProfileScreen() {
           />
           {version ? (
             <Text variant="code" color={c.inkMuted}>
-              stoQr {version}
+              Cupboard Robin {version}
             </Text>
           ) : null}
         </View>

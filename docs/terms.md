@@ -3,40 +3,40 @@ title: Terms of use
 permalink: /terms/
 ---
 
-# stoQr Terms of Use
+# Cupboard Robin Terms of Use
 
 **Last updated:** 01 November 2026
 
 ## 1. About these terms
 
-These terms are an agreement between you and Adewale Orotayo ("we", "us"), who runs stoQr. By creating an account, you agree to them. Our [Privacy Policy](../privacy/) explains how we use your data.
+These terms are an agreement between you and Adewale Orotayo ("we", "us"), who runs Cupboard Robin. By creating an account, you agree to them. Our [Privacy Policy](../privacy/) explains how we use your data.
 
-## 2. Who can use stoQr
+## 2. Who can use Cupboard Robin
 
 You must be **18 or over** and live in the United Kingdom. You're responsible for keeping your password safe and for anything done through your account.
 
-## 3. What stoQr does
+## 3. What Cupboard Robin does
 
-stoQr helps you track household items, warns you when they're running low, keeps a shopping list and shows what you spend. stoQr is free. We may add, change or remove features, and we'll tell you about important changes.
+Cupboard Robin helps you track household items, warns you when they're running low, keeps a shopping list and shows what you spend. Cupboard Robin is free. We may add, change or remove features, and we'll tell you about important changes.
 
 ## 4. Prices and alerts
 
 - Average prices come from what other shoppers have recorded. They're a guide, not a guarantee: shop prices change, and we can't check every figure.
-- Alerts depend on the quantities you enter and on your phone's notification settings. Please don't rely on stoQr for anything critical, such as medication.
-- Nothing in stoQr is financial advice.
+- Alerts depend on the quantities you enter and on your phone's notification settings. Please don't rely on Cupboard Robin for anything critical, such as medication.
+- Nothing in Cupboard Robin is financial advice.
 
 ## 5. Your content
 
 - What you enter (your items, prices and purchases) stays yours.
-- You allow us to store and process it to run stoQr for you. If you turn on price sharing, you also allow us to include it in anonymous averages, as described in our Privacy Policy. You can turn this off at any time.
+- You allow us to store and process it to run Cupboard Robin for you. If you turn on price sharing, you also allow us to include it in anonymous averages, as described in our Privacy Policy. You can turn this off at any time.
 - Please only enter information that's accurate, as far as you know.
 
 ## 6. Things you mustn't do
 
 - Enter false prices on purpose, or try to manipulate the averages
-- Try to access other people's data, or get around stoQr's security
-- Copy, scrape or resell stoQr's price data
-- Use stoQr for anything illegal, or in a way that could harm the service or other users
+- Try to access other people's data, or get around Cupboard Robin's security
+- Copy, scrape or resell Cupboard Robin's price data
+- Use Cupboard Robin for anything illegal, or in a way that could harm the service or other users
 
 We may suspend or close accounts that break these rules.
 
@@ -46,7 +46,7 @@ You can delete your account at any time in **Profile → Delete account**. This 
 
 ## 8. Availability
 
-We work to keep stoQr running and your data safe, but we can't promise it will always be available or free from errors.
+We work to keep Cupboard Robin running and your data safe, but we can't promise it will always be available or free from errors.
 
 ## 9. Our responsibility to you
 
@@ -62,4 +62,4 @@ These terms are governed by the law of **England and Wales**. If you live in Sco
 
 ## 12. Contact
 
-stoqr.app.team@gmail.com
+Cupboard Robin.app.team@gmail.com

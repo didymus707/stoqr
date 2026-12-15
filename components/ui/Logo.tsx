@@ -23,7 +23,7 @@ export const Logo = ({ size = 40, variant = "lockup" }: Props) => {
       style={[styles.row, { gap: Math.round(size * 0.25) }]}
       accessible
       accessibilityRole="image"
-      accessibilityLabel="stoQr"
+      accessibilityLabel="Cupboard Robin"
     >
       {variant !== "wordmark" ? (
         <View
@@ -51,11 +51,10 @@ export const Logo = ({ size = 40, variant = "lockup" }: Props) => {
 
       {variant !== "mark" ? (
         <Text style={wordStyle}>
-          sto
+          Cupboard
           <Text style={wordStyle} color={c.accent}>
-            Q
+            Robin
           </Text>
-          r
         </Text>
       ) : null}
     </View>

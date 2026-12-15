@@ -59,7 +59,7 @@ export default function SignInScreen() {
             onPress={handleSignIn}
           />
           <Button
-            label="New to stoQr? Create an account"
+            label="New to Cupboard Robin? Create an account"
             variant="ghost"
             onPress={() => router.replace("/sign-up")}
           />

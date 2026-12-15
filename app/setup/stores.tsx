@@ -171,7 +171,7 @@ export default function SetupStores() {
         <View style={styles.consentText}>
           <Text variant="item">Find out where things are cheapest</Text>
           <Text variant="bodySm" color={c.inkMuted}>
-            Share the prices you pay and stoQr can show which shops are cheapest
+            Share the prices you pay and we can show which shops are cheapest
             for the things you buy, using prices from shoppers like you.
           </Text>
           <Text variant="bodySm" color={c.inkMuted}>

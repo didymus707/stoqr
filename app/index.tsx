@@ -42,7 +42,7 @@ export default function WelcomeScreen() {
           Never run out{"\n"}of milk again
         </Text>
         <Text variant="body" color={c.inkMuted}>
-          stoQr knows what's in your cupboards, warns you before you run low,
+          Cupboard Robin knows what's in your cupboards, warns you before you run low,
           and shows and shows which shops are cheapest, priced by shoppers
           across the UK.
         </Text>

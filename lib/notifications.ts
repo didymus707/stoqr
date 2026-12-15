@@ -19,7 +19,7 @@ export const requestNotificationPermissions = async () => {
 
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("default", {
-      name: "StoQr Alerts",
+      name: "Cupboard Robin alerts",
       importance: Notifications.AndroidImportance.HIGH,
       vibrationPattern: [0, 250, 250, 250],
     });

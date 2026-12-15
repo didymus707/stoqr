@@ -71,7 +71,7 @@ export default function CompareScreen() {
             Compare prices
           </Text>
           <Text variant="bodySm" color={c.inkMuted}>
-            Typical prices shared by stoQr shoppers across the UK, per single
+            Typical prices shared by shoppers across the UK, per single
             item.
           </Text>
         </View>
@@ -121,7 +121,7 @@ export default function CompareScreen() {
           <View style={styles.notice}>
             <Text variant="heading">Find the cheapest shop</Text>
             <Text variant="bodySm" color={c.inkMuted}>
-              Search for something you buy to see what other stoQr shoppers paid
+              Search for something you buy to see what other shoppers paid
               at each shop.
             </Text>
           </View>
