@@ -1,8 +1,8 @@
+import { Text } from "./Text";
+import Svg from "react-native-svg";
+import { Robin } from "../brand/Robin";
 import { Colors, Fonts } from "@/constants/theme";
 import { StyleSheet, TextStyle, View } from "react-native";
-import Svg from "react-native-svg";
-import { Text } from "./Text";
-import { Robin } from "../brand/Robin";
 
 const c = Colors.light;
 
@@ -16,7 +16,7 @@ export const Logo = ({ size = 40, variant = "lockup" }: Props) => {
     fontFamily: Fonts.display,
     fontSize: Math.round(size * 0.6),
     lineHeight: Math.round(size * 0.8),
-    letterSpacing: -size * 0.02,
+    letterSpacing: -size * 0.012,
   };
 
   return (
@@ -30,11 +30,15 @@ export const Logo = ({ size = 40, variant = "lockup" }: Props) => {
         <View
           style={[
             styles.tile,
-            { width: size, height: size, borderRadius: Math.round(size * 0.27) },
+            {
+              width: size,
+              height: size,
+              borderRadius: Math.round(size * 0.27),
+            },
           ]}
         >
           <Svg width={size * 0.66} height={size * 0.66} viewBox="0 0 24 24">
-           <Robin onDark />
+            <Robin onDark />
           </Svg>
         </View>
       ) : null}
