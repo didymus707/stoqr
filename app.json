@@ -38,7 +38,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/cupboard-robin-brand/splash.png",
+          "image": "./assets/cupboard-robin-brand/splash-icon.png",
           "resizeMode": "contain",
           "backgroundColor": "#17171B",
           "imageWidth": 200
