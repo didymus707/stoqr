@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import { Colors, Spacing } from "../constants/theme";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Logo } from "@/components/ui/Logo";
-import { WelcomeQR } from "@/components/brand/WelcomeQR";
+import { WelcomeRobin } from "@/components/brand/WelcomeRobin";
 import { Text } from "@/components/ui/Text";
 import { Button } from "@/components/ui/Button";
 
@@ -34,7 +34,7 @@ export default function WelcomeScreen() {
       <Logo size={40} />
 
       <View style={styles.hero}>
-        <WelcomeQR />
+        <WelcomeRobin />
       </View>
 
       <View style={styles.copy}>
@@ -42,9 +42,9 @@ export default function WelcomeScreen() {
           Never run out{"\n"}of milk again
         </Text>
         <Text variant="body" color={c.inkMuted}>
-          Cupboard Robin knows what's in your cupboards, warns you before you run low,
-          and shows and shows which shops are cheapest, priced by shoppers
-          across the UK.
+          Cupboard Robin knows what's in your cupboards, warns you before you
+          run low, and shows which shops are cheapest, priced by
+          shoppers across the UK.
         </Text>
       </View>
 

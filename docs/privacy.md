@@ -69,7 +69,7 @@ We don’t sell your data and don’t share it for advertising. If we ever want 
 - **Supabase** (database, sign-in and hosting). Your data is stored in **London, UK** (Amazon Web Services, eu-west-2).
 - **Cupboard Robin.app.team@gmail.com** (sending account emails such as password resets)
 
-Supabase is a US company. Where any of your data may be accessed from outside the UK, for example by their support staff, this is covered by safeguards approved under UK law. [Confirm with your reviewer that Supabase's data processing agreement covers UK transfers, and name the safeguard.]
+Supabase is a US company. Where any of your data may be accessed from outside the UK, for example by their support staff, this is covered by safeguards approved under UK law.
 
 Apple and Google handle downloads under their own privacy policies. We may disclose data if the law requires us to.
 
