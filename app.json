@@ -29,7 +29,7 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/stoqr-brand/notification-icon.png",
+          "icon": "./assets/cupboard-robin-brand/notification-icon.png",
           "color": "#C2410C",
           "sounds": []
         }
